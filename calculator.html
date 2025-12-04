@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Electric Bill Calculator</title>
+    <link rel="stylesheet" href="calculator.css">
+</head>
+
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2 class="logo">⚡ Electric Bill Calculator</h2>
+        <nav>
+            <a href="dashboard.html" class="nav-item">🏠 Dashboard</a>
+            <a href="calculator.html" class="nav-item active">🧮 Calculator</a>
+            <a href="result.html" class="nav-item">📊 Results</a>
+            <a href="profile.html" class="nav-item">👤 Profile</a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+        
+        <div class="top-bar">
+            <input type="text" placeholder="Search...." class="search-box">
+        </div>
+
+        <h1 class="title">Electric Bill Calculator</h1>
+        <p class="subtitle">Compute your monthly electricity cost easily.</p>
+
+        <div class="calculator-box">
+            <label>Month</label>
+            <select id="month">
+                <option>-- Select Month --</option>
+                <option>January</option>
+                <option>Febuary</option>
+                <option>March</option>
+                <option>April</option>
+                <option>May</option>
+                <option>June</option>
+                <option>July</option>
+                <option>August</option>
+                <option>September</option>
+                <option>October</option>
+                <option>November</option>
+                <option>December</option>
+            </select>
+
+            <label>Power Consumption (kWh)</label>
+            <input type="number" id="consumption" placeholder="e.g 150">
+
+            <label>Cost per kWh (₱)</label>
+            <input type="number" id="cost" value="12">
+
+            <div class="btn-row">
+                <button class="btn blue" id="calculate">Calculate Bill</button>
+                <button class="btn green" id="save">Save Result</button>
+            </div>
+
+            <h2 class="total" id="total">Total Bill: ₱0.00</h2>
+        </div>
+
+        <!-- Quick Tips -->
+        <div class="tips-box">
+            <h3>💡 Quick Tips</h3>
+            <ul>
+                <li>Check your appliances wattage regularly.</li>
+                <li>Turn off unused lights and fans.</li>
+                <li>Monitor your daily bill using history.</li>
+            </ul>
+        </div>
+
+    </main>
+
+    <!-- Supabase + Calculator Logic -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script>
+        // 1. Supabase project details (same as index.html & register.html)
+        const SUPABASE_URL = 'https://dtjjyndecvovgmysnxae.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImR0amp5bmRlY3ZvdmdteXNueGFlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjQ3MDk0NTksImV4cCI6MjA4MDI4NTQ1OX0.sY2GFasPloLfvLhMiOp6S8vKNYcSCHA55jR0jn-TxeI';
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        const calculateBtn = document.getElementById('calculate');
+        const saveBtn = document.getElementById('save');
+        const monthSelect = document.getElementById('month');
+        const consumptionInput = document.getElementById('consumption');
+        const costInput = document.getElementById('cost');
+        const totalDisplay = document.getElementById('total');
+
+        // Check session using getSession
+        async function getUserOrRedirect() {
+            const { data, error } = await supabase.auth.getSession();
+            console.log('Session check:', data, error);
+
+            if (error || !data.session) {
+                alert('Please log in first.');
+                window.location.href = 'index.html';
+                return null;
+            }
+            return data.session.user;
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const user = await getUserOrRedirect();
+            if (!user) return; // not logged in
+
+            // Calculate bill (only updates text on the page)
+            calculateBtn.addEventListener('click', () => {
+                const consumption = parseFloat(consumptionInput.value);
+                const cost = parseFloat(costInput.value);
+
+                if (isNaN(consumption) || isNaN(cost)) {
+                    alert("Please enter valid numbers for consumption and cost.");
+                    return;
+                }
+
+                const total = consumption * cost;
+                totalDisplay.textContent = `Total Bill: ₱${total.toFixed(2)}`;
+            });
+
+            // Save result to Supabase and go to result.html
+            saveBtn.addEventListener('click', async () => {
+                const month = monthSelect.value;
+                const consumption = parseFloat(consumptionInput.value);
+                const cost = parseFloat(costInput.value);
+
+                if (month.startsWith('--')) {
+                    alert('Please select a month.');
+                    return;
+                }
+
+                if (isNaN(consumption) || isNaN(cost)) {
+                    alert("Please enter valid numbers for consumption and cost.");
+                    return;
+                }
+
+                const total = consumption * cost;
+                totalDisplay.textContent = `Total Bill: ₱${total.toFixed(2)}`;
+
+                // Insert into "bills" table (make sure it has month, kwh, rate, amount, user_id columns)
+                const { error: insertError } = await supabase.from('bills').insert({
+                    user_id: user.id,
+                    month: month,
+                    kwh: consumption,
+                    rate: cost,
+                    amount: total
+                });
+
+                if (insertError) {
+                    console.error(insertError);
+                    alert('Failed to save bill: ' + insertError.message);
+                    return;
+                }
+
+                // Go to results page
+                window.location.href = 'result.html';
+            });
+        });
+    </script>
+
+</body>
+</html>

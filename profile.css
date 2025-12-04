@@ -1,0 +1,371 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+}
+
+.sidebar {
+    width: 22%;
+    background: #efefef;
+    padding: 20px;
+    border-right: 1px solid #ccc;
+}
+
+.logo {
+    margin-bottom: 30px;
+    color: #c89200;
+}
+
+.menu {
+    list-style: none;
+}
+
+.menu li {
+    padding: 15px 5px;
+    font-size: 17px;
+}
+
+.menu li.active {
+    background: #d7e4e4;
+    border-radius: 8px;
+}
+
+.menu li a {
+    text-decoration: none;
+    color: #2b2b2b;
+}
+
+.bottom-img {
+    width: 100%;
+    margin-top: 40px;
+}
+
+.main {
+    width: 78%;
+    background: url("images/background.png");
+    background-size: cover;
+    padding: 20px 40px;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+}
+
+.search {
+    padding: 8px 15px;
+    border-radius: 25px;
+    border: none;
+    width: 250px;
+}
+
+.top-user {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+}
+
+.welcome-box {
+    background: rgba(255, 255, 255, .3);
+    padding: 15px 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.profile-card {
+    background: rgba(255, 255, 255, .3);
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+
+.edit-btn {
+    margin-left: auto;
+    padding: 8px 18px;
+    background: #0057d8;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+label {
+    display: block;
+    margin-top: 25px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255, 255, 255, .5);
+}
+
+.change-pass {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #004cc6;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.sidebar .menu li a:hover {
+    background-color: #025246; /* darker hover color */
+}
+
+text-decoration: none;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Layout Container */
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px;
+    background: #efefef;
+    padding: 20px;
+    border-right: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+.logo {
+    margin-bottom: 30px;
+    color: #c89200;
+}
+
+.menu {
+    list-style: none;
+}
+
+.menu li {
+    padding: 15px 5px;
+    font-size: 17px;
+}
+
+.menu li.active {
+    background: #d7e4e4;
+    border-radius: 8px;
+}
+
+.menu li a {
+    text-decoration: none;
+    color: #2b2b2b;
+}
+
+.bottom-img {
+    width: 100%;
+    margin-top: 40px;
+}
+
+/* MAIN CONTENT */
+.main {
+    flex: 1;
+    background: url("images/background.png");
+    background-size: cover;
+    padding: 20px 40px;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 15px;
+}
+
+.search {
+    padding: 8px 15px;
+    border-radius: 25px;
+    border: none;
+    width: 250px;
+}
+
+.top-user {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+}
+
+.welcome-box {
+    background: rgba(255, 255, 255, .3);
+    padding: 15px 20px;
+    margin-top: 20px;
+    border-radius: 10px;
+}
+
+.profile-card {
+    background: rgba(255, 255, 255, .3);
+    margin-top: 25px;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+}
+
+.edit-btn {
+    margin-left: auto;
+    padding: 8px 18px;
+    background: #0057d8;
+    border: none;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+label {
+    display: block;
+    margin-top: 25px;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    background: rgba(255, 255, 255, .5);
+}
+
+.change-pass {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: #004cc6;
+    border: none;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* -------------------------------- */
+/* 📱 MOBILE RESPONSIVE SETTINGS   */
+/* -------------------------------- */
+@media (max-width: 768px) {
+
+    .container {
+        flex-direction: column;
+    }
+
+    /* Sidebar collapses on top */
+    .sidebar {
+        width: 100%;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+    }
+
+    .menu li {
+        font-size: 15px;
+        padding: 12px;
+    }
+
+    /* Main expands full width */
+    .main {
+        width: 100%;
+        padding: 15px;
+        background-size: cover;
+    }
+
+    .top-bar {
+        justify-content: space-between;
+    }
+
+    .search {
+        width: 60%;
+    }
+
+    .profile-card {
+        padding: 18px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .profile-img {
+        width: 65px;
+        height: 65px;
+    }
+
+    .edit-btn {
+        width: 100%;
+        margin-top: 10px;
+    }
+}
+
+/* -------------------------------- */
+/* 📱 SMALL PHONES (iPhone SE, 375px)
+/* -------------------------------- */
+@media (max-width: 430px) {
+
+    .search {
+        width: 100%;
+    }
+
+    .menu li {
+        font-size: 14px;
+        padding: 10px;
+    }
+
+    .profile-card {
+        padding: 15px;
+    }
+
+    label {
+        font-size: 13px;
+    }
+
+    input {
+        padding: 8px;
+    }
+
+    .change-pass,
+    .edit-btn {
+        width: 100%;
+        text-align: center;
+    }
+}

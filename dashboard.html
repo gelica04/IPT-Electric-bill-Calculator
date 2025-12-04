@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2 class="logo">⚡ Electric Bill Calculator</h2>
+
+    <ul class="menu">
+        <li><a href="dashboard.html">🏠 Dashboard</a></li>
+        <li><a href="calculator.html">🧮 Calculator</a></li>
+        <li><a href="result.html">📄 Results</a></li>
+        <li><a href="profile.html">👤 Profile</a></li>
+    </ul>
+</div>
+
+<div class="main">
+
+    <div class="top-bar">
+        <input type="text" class="search" placeholder="🔍 Search....">
+    </div>
+
+    <h1 class="welcome">Welcome, Angelica!</h1>
+
+    <div class="cards">
+        <div class="card">
+            <p class="label">Total Usage</p>
+            <h2>445 kWh</h2>
+        </div>
+
+        <div class="card">
+            <p class="label">Average Bill</p>
+            <h2>₱1,780</h2>
+        </div>
+
+        <div class="card">
+            <p class="label">This Month</p>
+            <h2>₱1,950</h2>
+        </div>
+    </div>
+
+    <h2 class="recent-title">Recent Bills:</h2>
+
+    <table class="bills-table">
+        <tr>
+            <th>Month</th>
+            <th>kWh Used</th>
+            <th>Rate (₱)</th>
+            <th>Total</th>
+        </tr>
+        <tr>
+            <td>July 2025</td>
+            <td>160</td>
+            <td>12.00</td>
+            <td>₱1,920</td>
+        </tr>
+        <tr>
+            <td>September 2025</td>
+            <td>155</td>
+            <td>12.00</td>
+            <td>₱1,860</td>
+        </tr>
+        <tr>
+            <td>October 2025</td>
+            <td>150</td>
+            <td>12.00</td>
+            <td>₱1,800</td>
+        </tr>
+    </table>
+
+</div>
+
+<!-- Active page highlighting script -->
+<script>
+    const currentPage = window.location.pathname.split("/").pop();
+    const menuLinks = document.querySelectorAll(".sidebar .menu li a");
+
+    menuLinks.forEach(link => {
+        if (link.getAttribute("href") === currentPage) {
+            link.parentElement.classList.add("active");
+        }
+    });
+</script>
+
+</body>
+</html>

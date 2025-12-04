@@ -1,0 +1,138 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url("/mnt/data/64a49583-06f3-4113-8b04-44aa703dbd4d.png");
+    background-size: cover;
+    background-position: center;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.box {
+    text-align: center;
+}
+
+.checkmark {
+    font-size: 60px;
+    border: 3px solid #000;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.message {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.ok-btn {
+    background-color: #b3b3b3;
+    border: none;
+    padding: 12px 40px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.ok-btn:hover {
+    background-color: #a0a0a0;
+}
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url("/mnt/data/64a49583-06f3-4113-8b04-44aa703dbd4d.png");
+    background-size: cover;
+    background-position: center;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px; /* ensures spacing on small screens */
+}
+
+.box {
+    text-align: center;
+}
+
+.checkmark {
+    font-size: 60px;
+    border: 3px solid #000;
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 20px;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.message {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+
+.ok-btn {
+    background-color: #b3b3b3;
+    border: none;
+    padding: 12px 40px;
+    font-size: 20px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+.ok-btn:hover {
+    background-color: #a0a0a0;
+}
+
+/* ==============================
+   Mobile Responsive
+   ============================== */
+@media (max-width: 768px) {
+    .checkmark {
+        font-size: 50px;
+        width: 70px;
+        height: 70px;
+    }
+
+    .message {
+        font-size: 20px;
+    }
+
+    .ok-btn {
+        padding: 10px 30px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .checkmark {
+        font-size: 40px;
+        width: 60px;
+        height: 60px;
+    }
+
+    .message {
+        font-size: 18px;
+    }
+
+    .ok-btn {
+        padding: 8px 25px;
+        font-size: 16px;
+    }
+}

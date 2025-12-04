@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results</title>
+  <link rel="stylesheet" href="result.css"><!-- optional -->
+</head>
+<body>
+
+  <!-- Sidebar (similar to calculator) -->
+  <aside class="sidebar">
+      <h2 class="logo">⚡ Electric Bill Calculator</h2>
+      <nav>
+          <a href="dashboard.html" class="nav-item">🏠 Dashboard</a>
+          <a href="calculator.html" class="nav-item">🧮 Calculator</a>
+          <a href="result.html" class="nav-item active">📊 Results</a>
+          <a href="profile.html" class="nav-item">👤 Profile</a>
+      </nav>
+  </aside>
+
+  <main class="main">
+    <h1>Your Saved Calculations</h1>
+
+    <table id="results-table" border="1">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Month</th>
+          <th>kWh</th>
+          <th>Rate (₱/kWh)</th>
+          <th>Amount (₱)</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+  <script>
+    const SUPABASE_URL = 'https://YOUR-PROJECT-REF.supabase.co';
+    const SUPABASE_ANON_KEY = 'YOUR_ANON_PUBLIC_KEY';
+    const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    async function getUserOrRedirect() {
+      const { data, error } = await supabase.auth.getUser();
+      if (error || !data.user) {
+        window.location.href = 'index.html';
+        return null;
+      }
+      return data.user;
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const user = await getUserOrRedirect();
+      if (!user) return;
+
+      const tbody = document.querySelector('#results-table tbody');
+
+      const { data, error } = await supabase
+        .from('bills')
+        .select('*')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+      if (error) {
+        console.error(error);
+        alert('Error loading results: ' + error.message);
+        return;
+      }
+
+      tbody.innerHTML = '';
+
+      data.forEach(row => {
+        const tr = document.createElement('tr');
+
+        const dateTd = document.createElement('td');
+        dateTd.textContent = new Date(row.created_at).toLocaleString();
+        tr.appendChild(dateTd);
+
+        const monthTd = document.createElement('td');
+        monthTd.textContent = row.month || '';
+        tr.appendChild(monthTd);
+
+        const kwhTd = document.createElement('td');
+        kwhTd.textContent = row.kwh;
+        tr.appendChild(kwhTd);
+
+        const rateTd = document.createElement('td');
+        rateTd.textContent = row.rate;
+        tr.appendChild(rateTd);
+
+        const amountTd = document.createElement('td');
+        amountTd.textContent = Number(row.amount).toFixed(2);
+        tr.appendChild(amountTd);
+
+        tbody.appendChild(tr);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+body {
+    background-color: #e0f2f1;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: 250px;
+    background-color: #ffffff;
+    padding: 20px;
+    border-right: 1px solid #ccc;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.sidebar .logo {
+    font-size: 18px;
+    font-weight: bold;
+    color: #e6a500;
+    margin-bottom: 30px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar ul li {
+    margin: 15px 0;
+}
+
+.sidebar ul li a {
+    text-decoration: none;
+    color: #333;
+    font-weight: 500;
+}
+
+.sidebar ul li.active a {
+    color: #e6a500;
+}
+
+.sidebar-img img {
+    width: 100%;
+    height: auto;
+    margin-top: 20px;
+}
+
+.main-content {
+    flex: 1;
+    padding: 20px;
+}
+
+.header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.header input {
+    padding: 8px 12px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+.payment-history h2 {
+    margin-bottom: 15px;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+}
+
+table, th, td {
+    border: 1px solid #ccc;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background-color: #f0f0f0;
+}
+
+.highlight {
+    background-color: #f7d794;
+    font-weight: bold;
+}
+
+table a {
+    margin: 0 5px;
+    text-decoration: none;
+    color: #1a73e8;
+}
+
+.highest-bill {
+    font-weight: bold;
+    color: #333;
+}
+
+.sidebar .menu li a:hover {
+    background-color: #f4f4f4 /* darker hover color */
+}
+/* ================================
+   MOBILE / PHONE RESPONSIVE DESIGN
+   ================================ */
+@media (max-width: 768px) {
+
+    .container {
+        flex-direction: column; /* sidebar moves on top */
+    }
+
+    .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #ccc;
+        padding: 15px;
+    }
+
+    .sidebar .logo {
+        font-size: 16px;
+        text-align: center;
+        margin-bottom: 15px;
+    }
+
+    .sidebar ul li {
+        margin: 10px 0;
+        text-align: center;
+    }
+
+    .sidebar-img img {
+        width: 60%;
+        margin: 15px auto;
+        display: block;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+
+    .header {
+        justify-content: center;
+    }
+
+    .header input {
+        width: 90%;
+        font-size: 14px;
+    }
+
+    .payment-history h2 {
+        text-align: center;
+        font-size: 18px;
+    }
+
+    /* TABLE RESPONSIVE SCROLL */
+    table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: 14px;
+    }
+}
+
+/* EXTRA SMALL SCREENS (IPHONE SE, 360px width) */
+@media (max-width: 430px) {
+
+    .sidebar .logo {
+        font-size: 14px;
+    }
+
+    .header input {
+        padding: 6px 10px;
+    }
+
+    th, td {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    .payment-history h2 {
+        font-size: 16px;
+    }
+}

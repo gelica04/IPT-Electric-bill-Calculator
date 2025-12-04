@@ -1,0 +1,151 @@
+/* Background */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    background: url("YOUR_BACKGROUND_IMAGE.png") no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Transparent overlay for darkening effect */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 50, 55, 0.45);
+    z-index: 1;
+}
+
+/* Center container */
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: black;
+    font-weight: bold;
+}
+
+.container h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.container h2 {
+    font-size: 24px;
+    margin-top: 0;
+}
+
+/* Button */
+.home-btn {
+    margin-top: 30px;
+    padding: 12px 35px;
+    font-size: 20px;
+    background: #d6d6d6;
+    border: 2px solid #333;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.home-btn:hover {
+    background: #bcbcbc;
+}
+/* Background */
+body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    width: 100vw;
+    background: url("YOUR_BACKGROUND_IMAGE.png") no-repeat center center/cover;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial, Helvetica, sans-serif;
+    position: relative;
+}
+
+/* Transparent overlay for darkening effect */
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background: rgba(0, 50, 55, 0.45);
+    z-index: 1;
+}
+
+/* Center container */
+.container {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    color: black;
+    font-weight: bold;
+    padding: 20px;
+}
+
+.container h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.container h2 {
+    font-size: 24px;
+    margin-top: 0;
+}
+
+/* Button */
+.home-btn {
+    margin-top: 30px;
+    padding: 12px 35px;
+    font-size: 20px;
+    background: #d6d6d6;
+    border: 2px solid #333;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.home-btn:hover {
+    background: #bcbcbc;
+}
+
+/* ==============================
+   Mobile Responsive
+   ============================== */
+@media (max-width: 768px) {
+    .container h1 {
+        font-size: 22px;
+    }
+
+    .container h2 {
+        font-size: 20px;
+    }
+
+    .home-btn {
+        padding: 10px 25px;
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .container h1 {
+        font-size: 18px;
+    }
+
+    .container h2 {
+        font-size: 16px;
+    }
+
+    .home-btn {
+        padding: 8px 20px;
+        font-size: 16px;
+    }
+}
